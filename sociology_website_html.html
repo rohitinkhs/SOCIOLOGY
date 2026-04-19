@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sociology Website - Rohit Kumar</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: linear-gradient(to right, #eef2f3, #dfe9f3);
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #34495e;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: white;
+      padding: 12px 18px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      background: #1abc9c;
+    }
+    .container {
+      padding: 25px;
+      margin: 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      animation: fadeIn 0.8s ease-in;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);} 
+      to {opacity: 1; transform: translateY(0);} 
+    }
+    img {
+      width: 100%;
+      max-width: 400px;
+      display: block;
+      margin: 10px auto;
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+    }
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+  </style>
+  <script>
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.style.display='none');
+      document.getElementById(id).style.display='block';
+    }
+  </script>
+</head>
+<body onload="showPage('home')">
+
+<header>
+  <h1>Sociology Learning Website</h1>
+  <p>By Rohit Kumar</p>
+</header>
+
+<nav>
+  <a onclick="showPage('home')">Home</a>
+  <a onclick="showPage('nature')">Nature</a>
+  <a onclick="showPage('scope')">Scope</a>
+  <a onclick="showPage('comparison')">Comparison</a>
+  <a onclick="showPage('favorite')">Favorite</a>
+</nav>
+
+<div class="container page" id="home">
+  <h2>What is Sociology? / समाजशास्त्र क्या है?</h2>
+  <p><b>Welcome / स्वागत है!</b></p>
+  <p>My name is Rohit Kumar... / मेरा नाम रोहित कुमार है...</p>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Auguste_Comte.jpg">
+  <p>Sociology is the study of society. / समाजशास्त्र समाज का अध्ययन है।</p>
+</div>
+
+<div class="container page" id="nature">
+  <h2>Nature of Sociology / समाजशास्त्र की प्रकृति</h2>
+  <p>Independent Science / स्वतंत्र विज्ञान</p>
+  <p>Social Science / सामाजिक विज्ञान</p>
+  <p>Empirical & Rational / अनुभवजन्य व तार्किक</p>
+</div>
+
+<div class="container page" id="scope">
+  <h2>Scope of Sociology / क्षेत्र</h2>
+  <canvas id="myChart"></canvas>
+  <script>
+    setTimeout(()=>{
+      new Chart(document.getElementById('myChart'),{
+        type:'pie',
+        data:{
+          labels:['Family','Education','Religion','Crime','Gender'],
+          datasets:[{data:[20,20,20,20,20]}]
+        }
+      });
+    },500);
+  </script>
+</div>
+
+<div class="container page" id="comparison">
+  <h2>Comparison / तुलना</h2>
+  <table>
+    <tr><th>Subject</th><th>Difference</th></tr>
+    <tr><td>Economics</td><td>People behind money</td></tr>
+    <tr><td>Psychology</td><td>Group behavior</td></tr>
+  </table>
+</div>
+
+<div class="container page" id="favorite">
+  <h2>Why I Love Sociology</h2>
+  <p>✔ Explains life</p>
+  <p>✔ Critical thinking</p>
+  <p>✔ Useful in career</p>
+</div>
+
+<footer>
+  <p>© 2026 Rohit Kumar</p>
+</footer>
+
+</body>
+</html>
